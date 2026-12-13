@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwick — The Lantern Maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-flame" aria-hidden="true"></span>
+      <div>
+        <h1>Emberwick</h1>
+        <p>The Lantern Maze</p>
+      </div>
+    </div>
+    <div id="level-banner">
+      <span id="level-kicker">Level 1 of 8</span>
+      <strong id="level-name">First Hedge</strong>
+    </div>
+    <div id="top-actions">
+      <button id="btn-pause" type="button" title="Pause (P)">&#10073;&#10073;</button>
+      <button id="btn-restart" type="button" title="Restart level (R)">&#8635;</button>
+      <button id="btn-mute" type="button" title="Sound on/off (M)">&#128266;</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board"></canvas>
+      <div id="toast" hidden></div>
+
+      <div id="overlay-title" class="overlay">
+        <div class="panel">
+          <p class="panel-kicker">A maze of hedges, shades and ember light</p>
+          <h2>Emberwick</h2>
+          <p class="panel-text">
+            Guide the lantern wisp through eight hedge mazes to the golden gate.
+            Gather ember shards, find keys for the bramble gates, and do not let
+            the shades catch you — a touch costs five seconds.
+          </p>
+          <ul class="howto">
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to walk</li>
+            <li>Click or hold the mouse to path-walk to a corridor</li>
+            <li><kbd>Space</kbd> burns a flare and lights the way out</li>
+            <li><kbd>B</kbd> breadcrumbs &middot; <kbd>R</kbd> restart &middot; <kbd>P</kbd> pause</li>
+          </ul>
+          <button id="btn-start" class="big-button" type="button">Light the lantern</button>
+          <p class="panel-foot">Your map fills in as you explore. The gate is always marked in gold.</p>
+        </div>
+      </div>
+
+      <div id="overlay-complete" class="overlay" hidden>
+        <div class="panel">
+          <p class="panel-kicker" id="complete-kicker">Level complete</p>
+          <h2 id="complete-title">Through the hedge!</h2>
+          <div id="complete-stars" aria-label="Star rating"></div>
+          <dl id="complete-stats"></dl>
+          <button id="btn-next" class="big-button" type="button">Next maze</button>
+        </div>
+      </div>
+
+      <div id="overlay-pause" class="overlay" hidden>
+        <div class="panel small">
+          <h2>Paused</h2>
+          <p class="panel-text">The lantern waits, and so do the shades.</p>
+          <button id="btn-resume" class="big-button" type="button">Keep walking</button>
+          <button id="btn-quit-title" class="ghost-button" type="button">Back to title</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <section class="card" id="map-card">
+        <h3>Map <span id="map-progress">0% explored</span></h3>
+        <canvas id="minimap"></canvas>
+        <p class="legend">
+          <span class="dot dot-player"></span> you
+          <span class="dot dot-exit"></span> gate
+          <span class="dot dot-shade"></span> shade
+          <span class="dot dot-key"></span> key
+        </p>
+      </section>
+
+      <section class="card" id="run-card">
+        <h3>This run</h3>
+        <dl class="stats">
+          <div><dt>Time</dt><dd id="stat-time">0:00.0</dd></div>
+          <div><dt>Par</dt><dd id="stat-par">0:00</dd></div>
+          <div><dt>Steps</dt><dd id="stat-steps">0</dd></div>
+          <div><dt>Shards</dt><dd id="stat-shards">0 / 0</dd></div>
+          <div><dt>Keys</dt><dd id="stat-keys">0</dd></div>
+          <div><dt>Caught</dt><dd id="stat-caught">0</dd></div>
+        </dl>
+        <button id="btn-flare" type="button">
+          <span>Burn a flare</span>
+          <strong id="flare-count">2 left</strong>
+        </button>
+        <p class="hint">A flare lights the true path to the gate for a few seconds.
+          Every fourth shard earns another.</p>
+      </section>
+
+      <section class="card" id="best-card">
+        <h3>Lantern record</h3>
+        <dl class="stats">
+          <div><dt>Best total</dt><dd id="stat-best-total">—</dd></div>
+          <div><dt>Levels lit</dt><dd id="stat-levels-lit">0 / 8</dd></div>
+          <div><dt>Stars</dt><dd id="stat-stars">0 / 24</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="footbar">
+    <span>Walk with <kbd>WASD</kbd> / arrows, or click a corridor to path-walk.</span>
+    <span>Shades cost +5s a touch. Wrong turns cost the clock.</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
