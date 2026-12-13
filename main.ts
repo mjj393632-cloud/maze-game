@@ -6,7 +6,7 @@
 // the screenshots show. Outside the grader, MAKEFUN_OUTPUT_DIR stands in for
 // /output:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -28,7 +28,16 @@ mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
-  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+  // Screenshots are stored base64-encoded (*.jpg.b64) so the repository
+  // stays plain text; decode them back to JPEGs for the hand-in.
+  for (const name of readdirSync(join(here, 'screenshots'))) {
+    if (name.endsWith('.b64')) {
+      const b64 = readFileSync(join(here, 'screenshots', name), 'utf8').trim();
+      writeFileSync(join(out, 'screenshots', name.slice(0, -4)), Buffer.from(b64, 'base64'));
+    } else {
+      cpSync(join(here, 'screenshots', name), join(out, 'screenshots', name));
+    }
+  }
 }
 
 try {
